@@ -776,3 +776,51 @@ p,li{text-wrap:pretty}
   .post-card:hover{transform:none}
   .service.anim img{clip-path:none;transition:none}
 }
+
+/* ============================================================
+   SCOLIOSI: la specializzazione, subito dopo l'apertura
+   ============================================================ */
+.spotlight{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:center}
+.spotlight__photo{
+  width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:44% center;
+  border-radius:999px 999px var(--radius-lg) var(--radius-lg);
+}
+.spotlight__text h2{font-size:clamp(34px,4.2vw,56px);color:var(--viola)}
+.spotlight__text p{font-size:18px;max-width:52ch}
+.spotlight__text .spotlight__lead{font-weight:600;color:var(--notte);margin:22px 0 10px}
+.spotlight__text ul{display:grid;gap:10px;margin:0 0 20px}
+.spotlight__text li{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--notte)}
+.spotlight__text li svg{width:21px;height:21px;color:var(--viola);flex:0 0 auto;margin-top:3px}
+.spotlight__text .spotlight__note{font-size:16px;color:var(--muted);margin:0}
+.spotlight__actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.spotlight__actions .btn svg{width:20px;height:20px;flex:0 0 auto}
+
+@media (max-width:960px){
+  .spotlight{grid-template-columns:minmax(0,1fr);gap:28px}
+  .spotlight__photo{aspect-ratio:16/9;border-radius:var(--radius-lg)}
+}
+@media (max-width:720px){
+  .spotlight__text h2{font-size:clamp(30px,8.6vw,36px)}
+  .spotlight__text p{font-size:17px}
+  .spotlight__actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .spotlight__actions .btn{width:100%}
+}
+
+/* ============================================================
+   TELEFONO: dettagli che fanno sembrare il sito un'app
+   ============================================================ */
+html{-webkit-tap-highlight-color:transparent}
+/* I pulsanti non selezionano il testo con la pressione lunga */
+.btn,.nav__pill,.filter-pill,.nav-toggle,.quick-bar a{-webkit-user-select:none;user-select:none}
+/* Con lo schermo orizzontale il contenuto resta lontano dalla tacca */
+.container{padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px))}
+/* Sul touch l'effetto "passaggio del mouse" non resta incollato dopo il tocco */
+@media (hover:none){
+  .btn:hover,.post-card:hover,.post-card:hover .post-card__img img,.wa-float:hover{transform:none}
+  .post-card:hover{box-shadow:none}
+  .btn:active{transform:scale(.97)}
+  .post-card:active{transform:scale(.985)}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.post-card:active{transform:none}
+}
