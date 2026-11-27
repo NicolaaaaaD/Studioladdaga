@@ -6,6 +6,16 @@
    Titoli in Marcellus (vicino al logo), testi in Figtree.
    ============================================================ */
 
+/* Caratteri caricati da questo sito (nessuna richiesta a Google) */
+@font-face{
+  font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;
+  src:url("../fonts/figtree-latin.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Marcellus";font-style:normal;font-weight:400;font-display:swap;
+  src:url("../fonts/marcellus-latin.woff2") format("woff2");
+}
+
 :root{
   /* Colori del brand */
   --viola:#5B3A8E;
@@ -823,4 +833,54 @@ html{-webkit-tap-highlight-color:transparent}
 }
 @media (prefers-reduced-motion:reduce){
   .btn:active,.post-card:active{transform:none}
+}
+
+/* ============================================================
+   DOMANDE FREQUENTI IN HOME
+   ============================================================ */
+.home-faq{max-width:860px}
+.home-faq h2{font-size:clamp(30px,3.6vw,46px);color:var(--viola);margin-bottom:8px}
+.home-faq .faq{margin-block:28px 0}
+.home-faq .faq__item p{margin:0 0 18px;padding-right:32px;color:var(--muted)}
+
+/* ============================================================
+   MAPPA SU RICHIESTA E AVVISO COOKIE
+   ============================================================ */
+.map-consent{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;
+  padding:32px;color:var(--notte);
+}
+.map-consent p{margin:0;font-size:18px}
+.map-consent a{color:var(--viola);font-weight:600;text-underline-offset:3px}
+.map-consent .map-consent__note{font-size:14.5px;color:var(--muted);max-width:44ch}
+.map-consent .map-consent__note a{font-weight:400}
+iframe.contact__map{display:block}
+
+.cookie-note{
+  position:fixed;left:16px;bottom:16px;z-index:60;max-width:330px;
+  display:flex;align-items:center;gap:12px;
+  background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:10px 12px 10px 14px;font-size:13.5px;line-height:1.4;
+  box-shadow:0 8px 24px rgba(0,0,0,.10);
+}
+.cookie-note p{margin:0}
+.cookie-note a{color:var(--viola)}
+.cookie-note button{
+  flex:0 0 auto;min-height:36px;padding:0 14px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--viola);color:#fff;font:inherit;font-weight:600;font-size:13.5px;
+}
+.cookie-note button:hover{background:var(--notte)}
+
+/* Pagine Privacy e Cookie */
+.page-hero--plain{padding-bottom:56px}
+.article--legal{padding-top:40px}
+.article--legal h2:first-child{margin-top:0}
+.footer-bottom a{color:inherit;text-underline-offset:3px}
+.footer-bottom a:hover{color:#fff}
+
+@media (max-width:720px){
+  .cookie-note{left:10px;right:10px;bottom:82px;max-width:none}
+  .map-consent{padding:24px}
+  .map-consent .btn{width:100%}
+  .footer-bottom a{display:inline-block;padding-block:10px}
 }

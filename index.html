@@ -10,57 +10,187 @@
 
   <!-- Open Graph per la condivisione sui social -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.studioladdaga.it/">
+  <meta property="og:site_name" content="Studio Laddaga">
   <meta property="og:title" content="Studio Laddaga – Fisioterapista a Gravina in Puglia">
   <meta property="og:description" content="Fisioterapia personalizzata a Gravina in Puglia, in studio e a domicilio.">
   <meta property="og:locale" content="it_IT">
   <meta property="og:image" content="https://www.studioladdaga.it/img/antonella-laddaga-logo.png">
 
-  <!-- Font: Marcellus per i titoli, Figtree per i testi -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-  <!-- Dati strutturati per la SEO locale.
-       DA COMPLETARE: sostituire i segnaposto tra parentesi quadre. -->
+  <!-- Dati strutturati per la SEO locale -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Physiotherapy",
-    "name": "Studio Laddaga – Fisioterapia",
-    "description": "Fisioterapia personalizzata a Gravina in Puglia, in studio e a domicilio.",
-    "logo": "https://www.studioladdaga.it/img/antonella-laddaga-logo.png",
-    "image": "https://www.studioladdaga.it/img/antonella-laddaga-logo.png",
-    "founder": { "@type": "Person", "name": "Antonella Laddaga", "jobTitle": "Fisioterapista" },
-    "telephone": "+39 345 114 5245",
-    "email": "Antonelladd@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Via Federico Mennini, 133",
-      "addressLocality": "Gravina in Puglia",
-      "addressRegion": "BA",
-      "postalCode": "70024",
-      "addressCountry": "IT"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Physiotherapy",
+        "MedicalBusiness"
+      ],
+      "@id": "https://www.studioladdaga.it/#studio",
+      "name": "Studio Laddaga – Fisioterapia",
+      "alternateName": "Antonella Laddaga fisioterapista",
+      "url": "https://www.studioladdaga.it/",
+      "description": "Studio di fisioterapia a Gravina in Puglia: scoliosi, riabilitazione neurologica e ortopedica, terapia manuale e fisioterapia a domicilio.",
+      "logo": "https://www.studioladdaga.it/img/antonella-laddaga-logo.png",
+      "image": "https://www.studioladdaga.it/img/antonella-laddaga-logo.png",
+      "telephone": "+39 345 114 5245",
+      "email": "Antonelladd@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Via Federico Mennini, 133",
+        "addressLocality": "Gravina in Puglia",
+        "addressRegion": "BA",
+        "postalCode": "70024",
+        "addressCountry": "IT"
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Via+Federico+Mennini+133,+70024+Gravina+in+Puglia",
+      "areaServed": {
+        "@type": "City",
+        "name": "Gravina in Puglia"
+      },
+      "medicalSpecialty": "Physiotherapy",
+      "founder": {
+        "@id": "https://www.studioladdaga.it/#antonella"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "08:30",
+        "closes": "20:00"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servizi di fisioterapia",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Fisioterapia per la scoliosi",
+              "url": "https://www.studioladdaga.it/servizi/scoliosi.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Riabilitazione neurologica",
+              "url": "https://www.studioladdaga.it/servizi/riabilitazione-neurologica.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Riabilitazione ortopedica",
+              "url": "https://www.studioladdaga.it/servizi/riabilitazione-ortopedica.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Terapia manuale",
+              "url": "https://www.studioladdaga.it/servizi/terapia-manuale.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Fisioterapia a domicilio",
+              "url": "https://www.studioladdaga.it/#domicilio"
+            }
+          }
+        ]
+      }
     },
-    "areaServed": "Gravina in Puglia e dintorni",
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "08:30",
-      "closes": "20:00"
+    {
+      "@type": "Person",
+      "@id": "https://www.studioladdaga.it/#antonella",
+      "name": "Antonella Laddaga",
+      "jobTitle": "Fisioterapista",
+      "worksFor": {
+        "@id": "https://www.studioladdaga.it/#studio"
+      },
+      "image": "https://www.studioladdaga.it/img/antonella.jpg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.studioladdaga.it/#sito",
+      "url": "https://www.studioladdaga.it/",
+      "name": "Studio Laddaga",
+      "inLanguage": "it-IT",
+      "publisher": {
+        "@id": "https://www.studioladdaga.it/#studio"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.studioladdaga.it/#domande",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Dove si trova lo studio di fisioterapia a Gravina in Puglia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lo studio di Antonella Laddaga è in Via Federico Mennini 133, a Gravina in Puglia (BA). Per fissare un appuntamento puoi chiamare o scrivere su WhatsApp al 345 114 5245."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Fai fisioterapia a domicilio a Gravina in Puglia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. Se ti è difficile spostarti, dopo un intervento, per l'età o per il dolore, vengo a casa tua a Gravina in Puglia e dintorni, con tutto il necessario per la valutazione e il trattamento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Di cosa ti occupi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scoliosi nei ragazzi e negli adulti, riabilitazione neurologica, riabilitazione ortopedica dopo fratture, protesi e interventi, e terapia manuale per dolore e rigidità."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come prenoto la prima valutazione?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chiamami o scrivimi su WhatsApp al 345 114 5245, oppure compila il modulo in fondo alla pagina. Ti rispondo per concordare giorno e orario."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa succede alla prima visita?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ascolto la tua storia e faccio una valutazione accurata per capire l'origine del problema. Poi costruiamo insieme un piano con obiettivi e tempi chiari."
+          }
+        }
+      ]
     }
-  }
+  ]
+}
   </script>
 </head>
 <body>
-  <!--
-    SEGNAPOSTO DA SOSTITUIRE IN TUTTO IL SITO:
-    [PROFILO] [PARTITA IVA]
-  -->
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
       <header class="site-header">
@@ -321,6 +451,35 @@
     </section>
 
     <!-- ===================== CONTATTI ===================== -->
+    <!-- ===================== DOMANDE FREQUENTI ===================== -->
+    <section class="section section--white" id="domande" aria-labelledby="domande-title">
+      <div class="container home-faq">
+        <h2 id="domande-title">Fisioterapista a Gravina in Puglia: le domande più frequenti</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Dove si trova lo studio di fisioterapia a Gravina in Puglia?</summary>
+            <p>Lo studio di Antonella Laddaga è in Via Federico Mennini 133, a Gravina in Puglia (BA). Per fissare un appuntamento puoi chiamare o scrivere su WhatsApp al 345 114 5245.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Fai fisioterapia a domicilio a Gravina in Puglia?</summary>
+            <p>Sì. Se ti è difficile spostarti, dopo un intervento, per l'età o per il dolore, vengo a casa tua a Gravina in Puglia e dintorni, con tutto il necessario per la valutazione e il trattamento.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Di cosa ti occupi?</summary>
+            <p>Scoliosi nei ragazzi e negli adulti, riabilitazione neurologica, riabilitazione ortopedica dopo fratture, protesi e interventi, e terapia manuale per dolore e rigidità.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Come prenoto la prima valutazione?</summary>
+            <p>Chiamami o scrivimi su WhatsApp al 345 114 5245, oppure compila il modulo in fondo alla pagina. Ti rispondo per concordare giorno e orario.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Cosa succede alla prima visita?</summary>
+            <p>Ascolto la tua storia e faccio una valutazione accurata per capire l'origine del problema. Poi costruiamo insieme un piano con obiettivi e tempi chiari.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--cream" id="contatti" aria-labelledby="contatti-title">
       <div class="container">
         <div class="section-head reveal">
@@ -347,7 +506,12 @@
             </ul>
           </div>
 
-          <iframe class="contact__map" src="https://www.google.com/maps?q=Via+Federico+Mennini+133,+70024+Gravina+in+Puglia&amp;z=16&amp;output=embed" title="Mappa dello studio in Via Federico Mennini 133, Gravina in Puglia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="contact__map map-consent" data-map="https://www.google.com/maps?q=Via+Federico+Mennini+133,+70024+Gravina+in+Puglia&amp;z=16&amp;output=embed" data-title="Mappa dello studio in Via Federico Mennini 133, Gravina in Puglia">
+            <p><strong>Via Federico Mennini, 133</strong><br>70024 Gravina in Puglia (BA)</p>
+            <button class="btn btn--primary" type="button" data-map-load>Mostra la mappa</button>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Federico+Mennini+133,+70024+Gravina+in+Puglia" target="_blank" rel="noopener">Apri in Google Maps</a>
+            <p class="map-consent__note">La mappa è un servizio di Google: caricandola, Google può usare cookie. <a href="cookie-policy.html">Dettagli</a></p>
+          </div>
         </div>
       </div>
     </section>
@@ -411,7 +575,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
             Scrivimi su WhatsApp
           </a>
-          <p class="form__privacy">I tuoi dati saranno usati solo per ricontattarti riguardo alla tua richiesta.</p>
+          <p class="form__privacy">I tuoi dati saranno usati solo per ricontattarti riguardo alla tua richiesta. Leggi l'<a href="privacy.html">informativa sulla privacy</a>.</p>
         </form>
       </div>
 
@@ -450,17 +614,19 @@
           </ul>
         </div>
         <div>
-          <h4>Seguimi</h4>
+          <h4>Servizi</h4>
           <ul>
-            <!-- Sostituire [PROFILO] con il nome utente Instagram -->
-            <li><a href="https://www.instagram.com/[PROFILO]/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="servizi/scoliosi.html">Scoliosi</a></li>
+            <li><a href="servizi/riabilitazione-neurologica.html">Riabilitazione neurologica</a></li>
+            <li><a href="servizi/riabilitazione-ortopedica.html">Riabilitazione ortopedica</a></li>
+            <li><a href="servizi/terapia-manuale.html">Terapia manuale</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <p class="disclaimer">I contenuti di questo sito hanno scopo informativo e non sostituiscono una valutazione professionale.</p>
-        <p>© <span data-year>2026</span> Studio Laddaga – Dott.ssa Antonella Laddaga · P.IVA [PARTITA IVA]</p>
+        <p>© <span data-year>2026</span> Studio Laddaga – Dott.ssa Antonella Laddaga · <a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookie</a></p>
       </div>
     </div>
   </footer>

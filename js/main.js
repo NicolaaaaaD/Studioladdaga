@@ -177,6 +177,60 @@
     });
   });
 
+  /* ---------- Memoria delle scelte (se il browser la blocca, il sito funziona lo stesso) ---------- */
+  var ricorda = function (chiave, valore) {
+    try {
+      if (valore === undefined) return window.localStorage.getItem(chiave);
+      if (valore === null) window.localStorage.removeItem(chiave);
+      else window.localStorage.setItem(chiave, valore);
+    } catch (e) { /* memoria non disponibile */ }
+    return null;
+  };
+
+  /* ---------- Mappa di Google: si carica solo se la persona lo chiede ---------- */
+  var mapBox = document.querySelector(".map-consent");
+  if (mapBox) {
+    var loadMap = function () {
+      var frame = document.createElement("iframe");
+      frame.className = "contact__map";
+      frame.src = mapBox.getAttribute("data-map");
+      frame.title = mapBox.getAttribute("data-title");
+      frame.loading = "lazy";
+      frame.referrerPolicy = "no-referrer-when-downgrade";
+      mapBox.parentNode.replaceChild(frame, mapBox);
+    };
+    mapBox.querySelector("[data-map-load]").addEventListener("click", function () {
+      ricorda("mappa", "si");
+      loadMap();
+    });
+    if (ricorda("mappa") === "si") loadMap();
+  }
+  var forgetMap = document.querySelector("[data-map-forget]");
+  if (forgetMap) {
+    forgetMap.addEventListener("click", function () {
+      ricorda("mappa", null);
+      forgetMap.textContent = "Fatto: la mappa non si caricherà più da sola";
+      forgetMap.disabled = true;
+    });
+  }
+
+  /* ---------- Avviso cookie: piccolo, in basso, una volta sola ---------- */
+  if (ricorda("avviso-cookie") !== "letto") {
+    var script = document.querySelector('script[src$="js/main.js"]');
+    var base = script ? script.getAttribute("src").replace("js/main.js", "") : "";
+    var note = document.createElement("div");
+    note.className = "cookie-note";
+    note.setAttribute("role", "region");
+    note.setAttribute("aria-label", "Avviso sui cookie");
+    note.innerHTML = '<p>Questo sito usa solo cookie tecnici. <a href="' + base + 'cookie-policy.html">Dettagli</a></p>' +
+      '<button type="button">Ok</button>';
+    note.querySelector("button").addEventListener("click", function () {
+      ricorda("avviso-cookie", "letto");
+      note.remove();
+    });
+    document.body.appendChild(note);
+  }
+
   /* ---------- Invio del form (Formspree) ---------- */
   var form = document.getElementById("booking-form");
   if (!form) return;
