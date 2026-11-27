@@ -154,7 +154,7 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
 
-    document.querySelectorAll(".service")
+    document.querySelectorAll(".nessuna-animazione")
       .forEach(function (el) {
         // Elementi vicini compaiono uno dopo l'altro, con un ritardo minimo
         var siblings = Array.prototype.indexOf.call(el.parentNode.children, el);
